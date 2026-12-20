@@ -1,0 +1,51 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "meta": {
+      "ownerUid": {
+        ".read": true,
+        ".write": "auth!=null&&((!data.exists()&&newData.val()===auth.uid)||(data.val()===auth.uid&&root.child('users/'+newData.val()+'/role').val()==='admin'))"
+      }
+    },
+    "users": {
+      ".read": "auth!=null&&root.child('users/'+auth.uid+'/status').val()!=='suspended'&&(root.child('users/'+auth.uid+'/role').val()==='owner'||root.child('users/'+auth.uid+'/role').val()==='admin'||root.child('users/'+auth.uid+'/role').val()==='teacher')",
+      "$uid": {
+        ".read": "auth.uid===$uid||root.child('users/'+auth.uid+'/children/'+$uid).exists()",
+        ".write": "(auth!=null&&root.child('users/'+auth.uid+'/status').val()!=='suspended'&&(root.child('users/'+auth.uid+'/role').val()==='owner'||root.child('users/'+auth.uid+'/role').val()==='admin')&&root.child('users/'+$uid+'/role').val()!=='owner'&&newData.child('role').val()!=='owner'&&(root.child('users/'+auth.uid+'/role').val()==='owner'||(root.child('users/'+$uid+'/role').val()!=='admin'&&newData.child('role').val()!=='admin')))||(auth!=null&&root.child('users/'+auth.uid+'/role').val()==='owner'&&root.child('meta/ownerUid').val()===auth.uid&&((newData.child('role').val()==='owner'&&data.exists())||($uid===auth.uid&&newData.child('role').val()==='admin')))||(auth.uid===$uid&&!data.exists()&&root.child('meta/ownerUid').val()===auth.uid&&newData.child('role').val()==='owner')",
+        ".validate": "newData.hasChildren(['name','email','role','status'])"
+      }
+    },
+    "classes": {
+      ".read": "auth!=null",
+      ".write": "auth!=null&&root.child('users/'+auth.uid+'/status').val()!=='suspended'&&(root.child('users/'+auth.uid+'/role').val()==='owner'||root.child('users/'+auth.uid+'/role').val()==='admin')"
+    },
+    "exams": {
+      ".read": "auth!=null",
+      ".write": "auth!=null&&root.child('users/'+auth.uid+'/status').val()!=='suspended'&&(root.child('users/'+auth.uid+'/role').val()==='owner'||root.child('users/'+auth.uid+'/role').val()==='admin'||root.child('users/'+auth.uid+'/role').val()==='teacher')"
+    },
+    "attendance": {
+      "byStudent": {
+        "$uid": {
+          ".read": "(auth.uid===$uid||root.child('users/'+auth.uid+'/children/'+$uid).exists())||auth!=null&&root.child('users/'+auth.uid+'/status').val()!=='suspended'&&(root.child('users/'+auth.uid+'/role').val()==='owner'||root.child('users/'+auth.uid+'/role').val()==='admin'||root.child('users/'+auth.uid+'/role').val()==='teacher')",
+          ".write": "auth!=null&&root.child('users/'+auth.uid+'/status').val()!=='suspended'&&(root.child('users/'+auth.uid+'/role').val()==='owner'||root.child('users/'+auth.uid+'/role').val()==='admin'||root.child('users/'+auth.uid+'/role').val()==='teacher')",
+          "$date": {
+            ".validate": "newData.val()==='present'||newData.val()==='absent'||newData.val()==='late'||newData.val()==='half'"
+          }
+        }
+      }
+    },
+    "marks": {
+      "$uid": {
+        ".read": "(auth.uid===$uid||root.child('users/'+auth.uid+'/children/'+$uid).exists())||auth!=null&&root.child('users/'+auth.uid+'/status').val()!=='suspended'&&(root.child('users/'+auth.uid+'/role').val()==='owner'||root.child('users/'+auth.uid+'/role').val()==='admin'||root.child('users/'+auth.uid+'/role').val()==='teacher')",
+        ".write": "auth!=null&&root.child('users/'+auth.uid+'/status').val()!=='suspended'&&(root.child('users/'+auth.uid+'/role').val()==='owner'||root.child('users/'+auth.uid+'/role').val()==='admin'||root.child('users/'+auth.uid+'/role').val()==='teacher')"
+      }
+    },
+    "audit": {
+      ".read": "auth!=null&&root.child('users/'+auth.uid+'/role').val()==='owner'",
+      "$id": {
+        ".write": "auth!=null&&root.child('users/'+auth.uid+'/status').val()!=='suspended'&&(root.child('users/'+auth.uid+'/role').val()==='owner'||root.child('users/'+auth.uid+'/role').val()==='admin'||root.child('users/'+auth.uid+'/role').val()==='teacher')&&!data.exists()"
+      }
+    }
+  }
+}

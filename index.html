@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETH Attendance – Smart School Attendance &amp; Results System</title>
+<meta name="description" content="ETH Attendance by Education Toppers Hub: online school management with daily attendance, exam results, and separate dashboards for owners, admins, teachers, students and parents.">
+<meta name="keywords" content="ETH Attendance, Education Toppers Hub, school attendance system, school management, student results">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="canonical" href="https://ethattendance.netlify.app/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ETH Attendance">
+<meta property="og:title" content="ETH Attendance – Smart School Attendance System">
+<meta property="og:description" content="Daily attendance, exam results and role-based dashboards for schools.">
+<meta property="og:url" content="https://ethattendance.netlify.app/">
+<meta property="og:image" content="https://ethattendance.netlify.app/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ETH Attendance","alternateName":"Education Toppers Hub","url":"https://ethattendance.netlify.app/","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"School attendance and result management with role-based dashboards."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<section id="auth">
+  <div class="hero">
+    <img src="/icons/favicon.svg" width="56" height="56" alt="ETH Attendance logo">
+    <h1>ETH Attendance</h1>
+    <p>Mark attendance in seconds, publish results, and keep parents informed. One system for owners, admins, teachers, students and parents.</p>
+    <ul><li>Present, absent, late and half-day tracking</li><li>Automatic attendance percentage</li><li>Marks, totals and grades per exam</li><li>Role-based access with an activity log</li></ul>
+  </div>
+  <div class="card login">
+    <form id="loginForm"><h2>Sign in</h2>
+      <label>Email<input id="email" type="email" autocomplete="username" required></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required minlength="6"></label>
+      <button class="btn" type="submit">Sign in</button>
+      <button class="link" type="button" id="forgot">Forgot password?</button>
+      <button class="link hidden" type="button" id="showSetup">First time? Create the owner account</button>
+    </form>
+    <form id="setupForm" class="hidden"><h2>Create owner account</h2>
+      <label>Full name<input id="sName" required></label>
+      <label>Email<input id="sEmail" type="email" required></label>
+      <label>Password (6+ characters)<input id="sPass" type="password" minlength="6" required></label>
+      <button class="btn" type="submit">Create owner</button>
+      <button class="link" type="button" id="backLogin">Back to sign in</button>
+    </form>
+  </div>
+</section>
+<div id="app" class="hidden">
+  <aside><div class="brand"><img src="/icons/favicon.svg" width="30" height="30" alt=""> ETH Attendance</div><nav id="nav"></nav></aside>
+  <main><header><button id="menu" aria-label="Menu">☰</button><span id="who"></span><button class="ghost" id="theme">Dark mode</button><button class="ghost" id="logout">Sign out</button></header><div id="view"></div></main>
+</div>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module" src="/js/app.js"></script>
+<noscript>ETH Attendance needs JavaScript to run.</noscript>
+</body>
+</html>
